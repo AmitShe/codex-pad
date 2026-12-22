@@ -1,0 +1,16 @@
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+
+# Generated output, device-specific backups and locally acquired dependencies.
+/original-backup/
+/firmware-installed/
+/local-tooling/
+/build/
+/dist/
+.env
+.env.*
+
+# Personal publication draft.
+/docs/linkedin-draft-he.md

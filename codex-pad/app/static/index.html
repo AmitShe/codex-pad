@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Codex Pad</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="dashboard" class="dashboard">
+    <header class="app-header">
+      <div class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><b></b></span><span>Codex Pad</span></div>
+      <span id="connection" class="connection"><i></i><span data-i18n="connecting">מתחבר</span></span>
+    </header>
+    <section class="status-card" data-i18n-aria="statusAria" aria-label="מצב קודקס">
+      <div class="status-copy">
+        <h1 id="mode" data-i18n="connectingCodex">מתחבר לקודקס</h1>
+        <p id="summary" data-i18n="loading">טוען שיחות</p>
+      </div>
+      <div id="devicePreview" class="device-preview knob-left" dir="ltr" data-i18n-aria="lightsAria" aria-label="תאורת המקלדת">
+        <div class="key" id="key0"><span>1</span></div>
+        <div class="key" id="key1"><span>2</span></div>
+        <div class="key" id="key2"><span>3</span></div>
+        <div class="knob" data-i18n-aria="knob" aria-label="חוגה"><i></i></div>
+      </div>
+      <div class="hardware-summary">
+        <div class="brightness"><span data-i18n="brightness">בהירות</span><div class="meter" aria-hidden="true"><i id="brightnessMeter"></i></div><strong id="brightness">—</strong></div>
+        <div id="lock" class="lock">מקשים —</div>
+      </div>
+    </section>
+    <div class="preferences">
+      <label for="orientationSelect"><span data-i18n="orientation">כיוון המקלדת</span>
+        <select id="orientationSelect">
+          <option value="left" data-i18n="knobLeft">חוגה משמאל</option>
+          <option value="right" data-i18n="knobRight">חוגה מימין</option>
+        </select>
+      </label>
+      <label for="languageSelect"><span data-i18n="language">שפה</span>
+        <select id="languageSelect">
+          <option value="he">עברית</option>
+          <option value="en">English</option>
+        </select>
+      </label>
+    </div>
+    <section class="sessions" data-i18n-aria="codexSessions" aria-label="שיחות קודקס">
+      <div class="section-head"><h2 data-i18n="sessions">שיחות</h2><span id="count"></span></div>
+      <div id="sessions"></div>
+    </section>
+    <p id="detail" class="error-text" role="status" hidden></p>
+  </main>
+
+  <main id="question" class="question-view" hidden>
+    <header class="question-header">
+      <div class="question-kind"><span class="question-icon" aria-hidden="true">?</span><span id="questionKind">שאלה מקודקס</span></div>
+      <span class="pending-badge" id="queue" hidden></span>
+    </header>
+    <p class="project-label" id="questionProject" dir="auto" hidden></p>
+    <h1 id="questionTitle" dir="auto" hidden></h1>
+    <div id="prompt" class="prompt" dir="auto"></div>
+    <details id="technical" class="technical" hidden>
+      <summary data-i18n="technical">פרטי הפעולה</summary>
+      <pre id="technicalText" dir="auto"></pre>
+    </details>
+    <div id="choices" class="choices"></div>
+    <div id="confirmation" class="inline-confirmation" hidden>
+      <p data-i18n="confirmPersistent">לאשר את הבחירה המתמשכת?</p>
+      <div><button id="confirmAnswer" class="primary" data-i18n="confirm">אישור</button><button id="cancelConfirmation" class="open-link" data-i18n="cancel">ביטול</button></div>
+    </div>
+    <form id="textForm" class="text-form" hidden>
+      <label for="textAnswer" data-i18n="freeText">תשובה חופשית</label>
+      <div><textarea id="textAnswer" rows="2" data-i18n-placeholder="placeholder" placeholder="כתוב תשובה…" dir="auto"></textarea><button type="submit" class="primary" data-i18n="send">שליחה</button></div>
+    </form>
+    <div class="question-footer">
+      <p id="questionHint"></p>
+      <button id="openQuestion" class="open-link" data-i18n="openCodex" hidden>פתח ב־Codex ↗</button>
+    </div>
+    <p id="questionError" class="error-text" role="alert" hidden></p>
+  </main>
+  <script src="/i18n.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

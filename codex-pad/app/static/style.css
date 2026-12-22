@@ -1,0 +1,119 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  color: #eef0f5;
+  background: #14161c;
+  color-scheme: dark;
+  --muted: #9ba2b2;
+  --line: #30343f;
+  --panel: #1c2028;
+  --green: #59dca0;
+  --amber: #ffb14f;
+  --red: #ff737d;
+  --blue: #73a5ff;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+h1, h2, p { margin: 0; }
+button, textarea, select { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, summary:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+button:disabled { opacity: .65; cursor: wait; }
+.app-header, .question-header, .section-head, .hardware-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.dashboard { max-width: 820px; margin: auto; padding: 23px 26px; }
+.app-header { margin-bottom: 19px; }
+.brand { display: flex; align-items: center; gap: 10px; direction: ltr; font-weight: 650; font-size: 16px; letter-spacing: -.25px; }
+.brand-icon { width: 29px; height: 23px; padding: 5px 4px; border: 1px solid #4d5561; border-radius: 7px; display: flex; align-items: center; gap: 2px; background: #232832; }
+.brand-icon i { width: 5px; height: 7px; border-radius: 2px; background: #69dca4; }
+.brand-icon i:nth-child(2) { background: #73a5ff; }
+.brand-icon i:nth-child(3) { background: #ffb14f; }
+.brand-icon b { order: -1; width: 6px; height: 6px; border-radius: 50%; background: #8995a6; }
+.connection { font-size: 12px; font-weight: 500; color: var(--muted); display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.connection i { width: 7px; height: 7px; border-radius: 50%; background: #777e8c; }
+.connection.online i { background: var(--green); box-shadow: 0 0 10px #59dca077; }
+.status-card { background: var(--panel); border: 1px solid var(--line); border-radius: 17px; padding: 20px; display: grid; grid-template-columns: 1fr; gap: 19px; }
+.status-copy h1 { font-size: 25px; font-weight: 650; line-height: 1.25; }
+.status-copy p { color: var(--muted); margin-top: 5px; font-size: 13px; }
+.device-preview { display: flex; align-items: center; justify-content: center; gap: 11px; padding: 16px 17px; align-self: center; background: #13161d; border: 1px solid #323742; border-radius: 13px; width: fit-content; margin: auto; box-shadow: inset 0 1px 4px #0005; }
+.key { width: 55px; height: 52px; display: grid; place-items: center; background: #2a303b; border: 1px solid #ffffff32; border-radius: 9px; transition: background .18s, box-shadow .18s; }
+.key span { color: #fff; min-width: 21px; height: 21px; border-radius: 6px; display: grid; place-items: center; background: #151820bc; font-size: 12px; font-weight: 650; }
+.knob { height: 45px; width: 45px; position: relative; border-radius: 50%; border: 1px solid #6b7381; background: radial-gradient(circle at 38% 35%, #414753, #1c2026 72%); }
+.device-preview.knob-left .knob { order: -1; }
+.knob i { position: absolute; width: 2px; height: 9px; border-radius: 8px; top: 4px; left: 20px; background: #d8dee8; transform: rotate(48deg); transform-origin: 1px 18px; }
+.hardware-summary { font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+.brightness { display: flex; align-items: center; gap: 8px; }
+.brightness strong { color: #d6dae4; font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 500; direction: ltr; }
+.meter { width: 69px; height: 5px; background: #343a47; border-radius: 4px; overflow: hidden; direction: ltr; }
+.meter i { display: block; background: #8e9db5; width: 0; height: 100%; border-radius: inherit; }
+.lock.locked { color: var(--amber); }
+.preferences { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 14px 2px 0; }
+.preferences label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+.preferences select { min-width: 105px; padding: 6px 9px; color: #eef0f5; background: #222731; border: 1px solid #3b4352; border-radius: 7px; }
+.sessions { margin-top: 20px; }
+.section-head { margin-bottom: 8px; }
+h2 { font-size: 14px; font-weight: 620; }
+.section-head span { color: var(--muted); font-size: 12px; }
+.session { display: grid; grid-template-columns: 8px minmax(0, 1fr) auto auto; align-items: center; column-gap: 11px; padding: 12px 0; border-bottom: 1px solid var(--line); min-height: 55px; }
+.session:last-child { border-bottom: 0; }
+.session-dot { width: 7px; height: 7px; border-radius: 50%; background: #7c8696; }
+.session-dot.working { background: var(--blue); }
+.session-dot.done { background: var(--green); }
+.session-dot.error { background: var(--red); }
+.session-name { min-width: 0; }
+.session-name strong { display: block; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.session-name p { color: var(--muted); margin-top: 4px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.session-state { white-space: nowrap; color: var(--muted); font-size: 11px; }
+.session-state.done { color: var(--green); }
+.session-state.working { color: var(--blue); }
+.session-state.error { color: var(--red); }
+.open-link { color: #b9c8de; font-size: 12px; white-space: nowrap; border: 1px solid #3b4352; border-radius: 7px; background: transparent; padding: 6px 9px; }
+.open-link:hover { background: #2a3241; color: white; }
+.empty-state { color: var(--muted); padding: 12px 0; font-size: 13px; }
+.error-text { color: #ffb295; font-size: 12px; margin-top: 12px; overflow-wrap: anywhere; }
+.question-view { margin: auto; max-width: 700px; padding: 22px 25px 19px; }
+.question-header { padding-bottom: 13px; margin-bottom: 17px; border-bottom: 1px solid var(--line); }
+.question-kind { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #f3f1f7; }
+.question-icon { width: 24px; height: 24px; display: grid; place-items: center; color: #ffcb85; background: #493724; border-radius: 8px; font-size: 15px; font-weight: 700; }
+.pending-badge { color: var(--amber); font-size: 11px; background: #392e24; border-radius: 12px; padding: 4px 8px; }
+.project-label { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 6px; }
+.question-view h1 { font-size: 20px; line-height: 1.35; font-weight: 650; overflow-wrap: anywhere; margin-bottom: 8px; }
+.prompt { white-space: pre-wrap; font-size: 17px; font-weight: 450; line-height: 1.45; color: #e8eaf0; max-height: 150px; overflow: auto; overflow-wrap: anywhere; margin-bottom: 14px; }
+.technical { font-size: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; color: var(--muted); margin: 0 0 12px; }
+.technical summary { cursor: pointer; }
+.technical pre { font-family: ui-monospace, 'SF Mono', monospace; font-size: 11px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 130px; overflow: auto; padding: 7px 0 0; margin: 5px 0 0; color: #d4d9e3; border-top: 1px solid var(--line); }
+.choices { display: grid; gap: 7px; }
+.choice { display: flex; direction: ltr; align-items: center; gap: 12px; text-align: left; width: 100%; min-height: 54px; padding: 9px 12px; border: 1px solid #3b4352; border-radius: 10px; background: #222731; color: #f4f5f8; }
+.choice:hover { background: #2e3541; border-color: #626e83; }
+.choice-indicator { direction: ltr; display: inline-flex; flex-shrink: 0; gap: 6px; align-items: center; }
+.swatch { width: 32px; height: 32px; display: grid; place-items: center; color: #111620; border-radius: 7px; font-size: 15px; font-weight: 750; box-shadow: 0 1px 0 #ffffff33 inset; }
+.choice-text { flex: 1; min-width: 0; }
+html[dir="rtl"] .choice-text { direction: rtl; text-align: right; }
+.choice-text strong { display: block; font-size: 15px; font-weight: 550; overflow-wrap: anywhere; }
+.choice-text small { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; }
+.observed-option { padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px; color: #cfd6e2; font-size: 13px; overflow-wrap: anywhere; }
+.text-form { margin-top: 13px; }
+.text-form label { display: block; color: var(--muted); font-size: 12px; margin-bottom: 5px; }
+.text-form > div { display: flex; align-items: stretch; gap: 8px; }
+textarea { flex: 1; width: 100%; min-width: 0; border: 1px solid #424957; border-radius: 8px; background: #1c2028; color: #f0f2f6; padding: 8px 10px; resize: vertical; }
+.primary { border: 1px solid #568f80; border-radius: 8px; background: #265c4d; color: #ecfff7; padding: 8px 13px; white-space: nowrap; }
+.primary:hover { background: #307560; }
+.inline-confirmation { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid #8e6337; background: #302820; padding: 10px; margin-top: 9px; border-radius: 9px; font-size: 13px; }
+.inline-confirmation > div { display: flex; gap: 6px; flex-shrink: 0; }
+.question-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 13px; }
+.question-footer p { color: var(--muted); font-size: 12px; line-height: 1.4; }
+#openQuestion { flex-shrink: 0; }
+@media (min-width: 670px) {
+  .status-card { grid-template-columns: 1fr auto; align-items: center; }
+  .hardware-summary { grid-column: 1 / -1; }
+  .device-preview { margin: 0; }
+}
+@media (max-width: 480px) {
+  .dashboard, .question-view { padding: 17px; }
+  .session { grid-template-columns: 7px minmax(0, 1fr) auto; }
+  .session-state { display: none; }
+  .key { width: 46px; height: 45px; }
+  .knob { width: 39px; height: 39px; }
+}
