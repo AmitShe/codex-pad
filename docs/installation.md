@@ -168,7 +168,7 @@ Restart Codex or start a new conversation if its MCP discovery is cached. Ask Co
 | Question opens in main Codex window | Confirm the MCP server is discovered. Verify and trust the hook if forwarding permissions. Some native questions can only be answered in Codex. |
 | Floating window on wrong display | Select **Question Display** in the app menu and choose Automatic or a fixed screen. |
 | Colors or choices reversed | Use **Keyboard orientation** to match the side of the physical dial. |
-| Keys inactive | Press the dial during a question to toggle the key lock. A clear amber banner indicates when the keys are locked. Keys select answers only when a supported question is active. |
+| Keys inactive | Press the dial during a question to toggle the key lock. A compact amber lock indicator next to the question heading indicates when the keys are locked. Keys select answers only when a supported question is active. |
 | Build hash differs | Check the pinned upstream commit and compiler version. Rebuild with SDCC 4.6.0 to reproduce the tested image. |
 
 If a firmware upgrade fails, re-enter ISP using the hardware method and flash a previously verified compatible image. The original Tastierino 1.0.1 image can be obtained from the pinned dependency checkout. Factory rollback requires a matching original application image in addition to the saved DataFlash.

@@ -17,8 +17,8 @@ const translations = {
     openCodex: 'פתח ב־Codex ↗', expired: 'השאלה כבר נענתה או פגה.', failed: 'לא ניתן לבצע את הפעולה כרגע.',
     leftKey: 'מקש שמאל', centerKey: 'מקש אמצע', rightKey: 'מקש ימין', hold: 'לחיצה ממושכת 1.5 שניות',
     queue: '{count} נוספות בתור', openOriginal: 'פתח את השיחה המקורית כדי לענות.',
-    padLockedTitle: 'המקלדת נעולה', padLockedBody: 'לחץ על החוגה לשחרור, או בחר תשובה בחלון.',
-    selectHere: 'בחר תשובה בחלון.', selectPhysical: 'בחר בחלון או לחץ על המקש בצבע המתאים.',
+    padLockedTitle: 'נעול · לחץ על החוגה',
+    selectHere: 'בחר תשובה בחלון.', selectAnswer: 'בחר תשובה.',
   },
   en: {
     connecting: 'Connecting', connectingCodex: 'Connecting to Codex', loading: 'Loading sessions',
@@ -38,8 +38,8 @@ const translations = {
     openCodex: 'Open in Codex ↗', expired: 'This question has already been answered or expired.', failed: 'The operation could not be completed.',
     leftKey: 'Left key', centerKey: 'Middle key', rightKey: 'Right key', hold: 'Hold for 1.5 seconds',
     queue: '{count} more waiting', openOriginal: 'Open the original conversation to answer.',
-    padLockedTitle: 'Keyboard locked', padLockedBody: 'Press the dial to unlock, or choose an answer in this window.',
-    selectHere: 'Choose an answer in the window.', selectPhysical: 'Choose here or press the matching colored key.',
+    padLockedTitle: 'Locked · press dial',
+    selectHere: 'Choose an answer in the window.', selectAnswer: 'Choose an answer.',
   },
 };
 

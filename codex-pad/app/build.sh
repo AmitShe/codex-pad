@@ -30,7 +30,7 @@ PYTHONPATH="$res/python-packages" "$python" -c 'import hid; print("HID dependenc
 cat > "$bundle/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0"><dict><key>CFBundleExecutable</key><string>CodexPad</string><key>CFBundleIdentifier</key><string>local.macropad.codexpad</string><key>CFBundleName</key><string>Codex Pad</string><key>CFBundleDisplayName</key><string>Codex Pad</string><key>CFBundlePackageType</key><string>APPL</string><key>CFBundleIconFile</key><string>CodexPad.icns</string><key>CFBundleShortVersionString</key><string>0.3.1</string><key>CFBundleVersion</key><string>8</string><key>NSHighResolutionCapable</key><true/><key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict></dict></plist>
+<plist version="1.0"><dict><key>CFBundleExecutable</key><string>CodexPad</string><key>CFBundleIdentifier</key><string>local.macropad.codexpad</string><key>CFBundleName</key><string>Codex Pad</string><key>CFBundleDisplayName</key><string>Codex Pad</string><key>CFBundlePackageType</key><string>APPL</string><key>CFBundleIconFile</key><string>CodexPad.icns</string><key>CFBundleShortVersionString</key><string>0.3.2</string><key>CFBundleVersion</key><string>9</string><key>NSHighResolutionCapable</key><true/><key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict></dict></plist>
 PLIST
 xcrun swiftc -swift-version 5 -O -framework AppKit -framework WebKit -module-cache-path "$root/local-tooling/macos-app/build/module-cache" CodexPad.swift -o "$bundle/Contents/MacOS/CodexPad"
 /usr/bin/codesign --force --sign - --timestamp=none "$bundle"

@@ -214,12 +214,10 @@ function renderQuestion(state, languageChanged) {
   by('choices').classList.toggle('keys-locked', !!padLocked);
   if (!question) {
     by('questionHint').textContent = tr('openOriginal');
-  } else if (padLocked) {
-    by('questionHint').textContent = tr('selectHere');
   } else if (!state.pad.connected || question.choices.length > 3) {
     by('questionHint').textContent = tr('selectHere');
   } else {
-    by('questionHint').textContent = tr('selectPhysical');
+    by('questionHint').textContent = tr('selectAnswer');
   }
   resizeQuestion();
 }

@@ -51,14 +51,15 @@
 
   <main id="question" class="question-view" hidden>
     <header class="question-header">
-      <div class="question-kind"><span class="question-icon" aria-hidden="true">?</span><span id="questionKind">שאלה מקודקס</span></div>
+      <div class="question-kind">
+        <span class="question-icon" aria-hidden="true">?</span><span id="questionKind">שאלה מקודקס</span>
+        <span id="padLocked" class="lock-badge" role="status" aria-live="polite" hidden>
+          <span class="lock-symbol" aria-hidden="true">🔒</span>
+          <span data-i18n="padLockedTitle">נעול · לחץ על החוגה</span>
+        </span>
+      </div>
       <span class="pending-badge" id="queue" hidden></span>
     </header>
-    <div id="padLocked" class="pad-warning" role="status" aria-live="polite" hidden>
-      <span class="lock-symbol" aria-hidden="true">🔒</span>
-      <div><strong data-i18n="padLockedTitle">המקלדת נעולה</strong>
-        <p data-i18n="padLockedBody">לחץ על החוגה לשחרור, או בחר תשובה בחלון.</p></div>
-    </div>
     <p class="project-label" id="questionProject" dir="auto" hidden></p>
     <h1 id="questionTitle" dir="auto" hidden></h1>
     <div id="prompt" class="prompt" dir="auto"></div>

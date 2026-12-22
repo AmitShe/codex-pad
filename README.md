@@ -6,7 +6,7 @@
 
 An inexpensive USB macropad from AliExpress becomes a physical status display and input device for Codex. Watch all local Codex sessions, answer questions from the three illuminated keys, and adjust brightness or lock the pad with its rotary encoder.
 
-**Current versions:** macOS app **0.3.1** · dedicated firmware **1.1.2** · HID protocol **8**
+**Current versions:** macOS app **0.3.2** · dedicated firmware **1.1.2** · HID protocol **8**
 
 ## What it does
 

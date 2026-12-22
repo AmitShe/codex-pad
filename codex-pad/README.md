@@ -15,7 +15,7 @@ A macOS companion for the three-button CH552G macropad. It follows local Codex D
 
 An unanswered question has priority over the other modes. Work takes priority over an unread result while another session remains active. The unread indicator persists in the session list until Codex marks the result read and returns as the LED state once the work ends. Clicking **Open** switches to that conversation using its Codex deep link.
 
-The encoder adjusts a master brightness multiplier in firmware. Pressing it during idle toggles temporary lighting mute, cleared at the next state change. During other modes pressing it toggles the physical button lock. Questions display a prominent amber lock banner when the physical keys are locked. Presses are represented by release counters and measured hold times; the host binds them to the current request. A new request must remain visible long enough for its LED mapping to settle, and previously held keys must be released before its buttons are armed. Persistent choices require a 1.5-second hold or confirmation in the interface. The application generates animation frames in RAM without writing them to EEPROM.
+The encoder adjusts a master brightness multiplier in firmware. Pressing it during idle toggles temporary lighting mute, cleared at the next state change. During other modes pressing it toggles the physical button lock. Questions display a compact amber lock indicator next to the heading while the physical keys are locked; the window size remains stable. Presses are represented by release counters and measured hold times; the host binds them to the current request. A new request must remain visible long enough for its LED mapping to settle, and previously held keys must be released before its buttons are armed. Persistent choices require a 1.5-second hold or confirmation in the interface. The application generates animation frames in RAM without writing them to EEPROM.
 
 ## Current versions and installation
 
@@ -55,6 +55,10 @@ Fast encoder rotation now uses a two-contact quadrature decoder sampled by Timer
 Host frames indicate idle mode using bit 0 of byte 14. Pressing the dial in idle mode temporarily mutes lighting; a second press or a transition to another mode restores the display while preserving brightness and the button-lock state. In other modes the dial press toggles the key lock. The question window now shows an amber lock banner with explicit unlock guidance. The user verified the improved rapid rotation and lock indicator; the direct HID test verified idle mute, automatic restoration and lock preservation.
 
 Firmware 1.1.2 was backed up and flashed with WCHISP verification. Its 13,331-byte image has SHA-256 `1af1d9314dfb32ad9858511b501867a3482790b1619f1288e9333133f90e81de`.
+
+### App 0.3.2 — compact lock indicator
+
+The question header displays an amber lock badge with a short reminder to press the dial to unlock. The badge reserves header space when hidden, and the question footer keeps the same wording as the dial is locked or unlocked. The choice positions and popup height remain unchanged. Layout comparisons passed at 440 and 590 CSS pixels in Hebrew and English, with and without queued questions.
 
 ## Codex integration
 
