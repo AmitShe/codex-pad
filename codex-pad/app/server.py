@@ -109,7 +109,7 @@ class Controller:
                     if now >= next_frame:
                         colors,levels=palette(mode,tick,question)
                         if self.pad.device:
-                            self.pad.frame(device_order(colors, orientation), device_order(levels, orientation))
+                            self.pad.frame(device_order(colors, orientation), device_order(levels, orientation), idle=mode == "idle")
                         tick+=1
                         next_frame=now+(.40 if mode=='working' else .48)
                     else:

@@ -23,9 +23,9 @@ def main():
     parser.add_argument('--backup-dir', type=Path,
                         help='New directory for private backup files (default: timestamped directory)')
     parser.add_argument('--expected-uid', help='Optionally require a previously recorded chip UID')
-    parser.add_argument('--from-version', choices=['1.0.1', '1.1.0', '1.1.1'],
+    parser.add_argument('--from-version', choices=['1.0.1', '1.1.0', '1.1.1', '1.1.2'],
                         help='Enter ISP from an existing compatible firmware; otherwise connect in ISP first')
-    parser.add_argument('--to-version', default='1.1.1', choices=['1.1.0', '1.1.1'])
+    parser.add_argument('--to-version', default='1.1.2', choices=['1.1.0', '1.1.1', '1.1.2'])
     args = parser.parse_args()
     image = args.image.resolve()
     if hashlib.sha256(image.read_bytes()).hexdigest() != args.sha256.lower() or not 0 < image.stat().st_size <= 0x3800:
@@ -50,10 +50,15 @@ def main():
         try:
             if get_version(device) != args.from_version:
                 raise RuntimeError(f'Expected firmware {args.from_version}')
+        finally:
+            device.close()
+        # Reopen the interface for the reboot request as the upstream client
+        # does. A resetting HID interface can lose the response.
+        device = open_macropad()
+        try:
             try:
-                exchange(device, 0x06)
+                exchange(device, 0x06, timeout=.3)
             except (RuntimeError, OSError):
-                # The device may reset before sending the HID response.
                 pass
         finally:
             device.close()

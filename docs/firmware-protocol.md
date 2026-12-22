@@ -1,6 +1,6 @@
 # Dedicated firmware and HID protocol
 
-Codex Pad firmware 1.1.1 extends Tastierino firmware 1.0.1 at commit `c14452609c5fd81f97be864398992ab433961177`. The original control implementation is in [control_state.c](../codex-pad/firmware/control_state.c), and [build.py](../codex-pad/firmware/build.py) applies the light controller and transport changes to the pinned dependency.
+Codex Pad firmware 1.1.2 extends Tastierino firmware 1.0.1 at commit `c14452609c5fd81f97be864398992ab433961177`. The original control implementation is in [control_state.c](../codex-pad/firmware/control_state.c), and [build.py](../codex-pad/firmware/build.py) applies the light controller and transport changes to the pinned dependency.
 
 ## Tested hardware mapping
 
@@ -15,7 +15,7 @@ The pin names refer to the GPIO names in the pinned upstream configuration. Veri
 | Encoder switch | P3.3 |
 | Encoder A / B | P3.1 / P3.0 |
 
-The controller scans inputs every 5 ms, debounces over three samples, and increments a per-key release counter with its final hold time. It updates an 8-bit master brightness value on encoder rotation and toggles lock on a debounced encoder press. Dedicated firmware suppresses ordinary keyboard/media reports. The master brightness multiplier is applied after gamma correction.
+The controller scans inputs every 5 ms, debounces over three samples, and increments a per-key release counter with its final hold time. Timer 2 samples both encoder contacts together at approximately 2 kHz. A quadrature decoder changes the master brightness only after a complete valid cycle, rejecting invalid transitions and cancelling contact bounce. A debounced encoder press toggles the lock except while the host has selected idle lighting mode. In idle mode the press toggles temporary lighting mute. Dedicated firmware suppresses ordinary keyboard/media reports. The master brightness multiplier is applied after gamma correction.
 
 ## Raw HID transport
 
@@ -36,6 +36,7 @@ Request: byte 0 = command, byte 1 = caller nonce.
 | 5–7 | Release counters, modulo 256, physical device order |
 | 8–13 | Three unsigned 16-bit final hold durations in units of 5 ms |
 | 14 | Echoed nonce |
+| 15 | Idle lighting muted (0/1, firmware 1.1.2+) |
 
 ### SET_PAD_FRAME (0x13)
 
@@ -44,9 +45,10 @@ Request: byte 0 = command, byte 1 = caller nonce.
 | 0–1 | Command, caller nonce |
 | 2–10 | Three consecutive RGB triplets in device order |
 | 11–13 | Three independent brightness values |
-| 14–31 | Padding |
+| 14 | Flags, bit 0 = idle lighting mode (firmware 1.1.2+; older builds ignore this byte) |
+| 15–31 | Padding |
 
-Response bytes 0–2 contain the response command, status, and echoed nonce. Each frame commits directly to the lighting controller, cancelling legacy fade/effect transitions that could dim repeated updates. No configuration writes are needed for animation.
+Response bytes 0–2 contain the response command, status, and echoed nonce. Each frame commits directly to the lighting controller, cancelling legacy fade/effect transitions that could dim repeated updates. No configuration writes are needed for animation. A frame clearing the idle-mode flag automatically clears idle mute and restores the selected master brightness. Lock state is preserved. Firmware 1.1.2 is backward-compatible with protocol-8 hosts that zero-pad the frame.
 
 ## Host behavior
 
@@ -58,9 +60,9 @@ No global keystroke capture is used. Generic Codex questions observed in local l
 
 ## Verification
 
-- Dedicated firmware 1.1.1, 12,871 bytes, SHA-256 `cc1ce0c0b9b10a083730d0b15f07c43f3ebeb678b38615e82e385cc51fd6315b`.
+- Dedicated firmware 1.1.2, 13,331 bytes, SHA-256 `1af1d9314dfb32ad9858511b501867a3482790b1619f1288e9333133f90e81de`. Version 1.1.1 (12,871 bytes, SHA-256 `cc1ce0c0b9b10a083730d0b15f07c43f3ebeb678b38615e82e385cc51fd6315b`) remains the previous verified firmware.
 - Rebuilt from a fresh checkout of the pinned upstream revision with SDCC 4.6.0; byte-for-byte match to the image verified on hardware.
-- Physical test confirmed independent colors, release selection, prolonged press, knob direction and lock, plus left-dial mapping.
-- macOS app 0.3.0 displayed English and Hebrew. The floating panel was tested in another app's full-screen Space.
+- Physical test confirmed independent colors, release selection, prolonged press and left-dial mapping. With firmware 1.1.2, the user confirmed fast clockwise and counterclockwise brightness adjustment and the prominent question lock banner. A direct HID test confirmed idle mute, lock preservation, and restoration on a non-idle frame.
+- macOS app 0.3.1 supports English and Hebrew. The floating panel was tested in another app's full-screen Space.
 
 The development machine's flash logs and device-specific backup files remain private.

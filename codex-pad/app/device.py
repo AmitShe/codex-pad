@@ -27,8 +27,8 @@ class Pad:
         self.device = hid.device()
         self.device.open_path(matches[0]['path'])
         self.version = '.'.join(map(str, self.exchange(0x11)[2:5]))
-        self.dedicated = self.version in ('1.1.0', '1.1.1')
-        if self.version not in ('1.0.1', '1.1.0', '1.1.1'):
+        self.dedicated = self.version in ('1.1.0', '1.1.1', '1.1.2')
+        if self.version not in ('1.0.1', '1.1.0', '1.1.1', '1.1.2'):
             raise RuntimeError(f'Unsupported firmware {self.version}')
         self.exchange(0x09, bytes([0]))
         self.exchange(0x0c, bytes([0, 9]))
@@ -64,12 +64,12 @@ class Pad:
         if not self.dedicated:
             return None
         r = self.exchange(0x12,bytes([self.next_nonce()]),echo_offset=14)
-        return {'pressed':r[2]&7,'locked':bool(r[3]),'master':r[4],'releases':list(r[5:8]),'held_ms':[int.from_bytes(r[i:i+2],'little')*5 for i in (8,10,12)]}
+        return {'pressed':r[2]&7,'locked':bool(r[3]),'master':r[4], 'idle_muted': self.version == '1.1.2' and bool(r[15]), 'releases':list(r[5:8]),'held_ms':[int.from_bytes(r[i:i+2],'little')*5 for i in (8,10,12)]}
 
-    def frame(self, colors, levels):
+    def frame(self, colors, levels, idle=False):
         values = bytes(x for color in colors for x in color)
         if self.dedicated:
-            self.exchange(0x13,bytes([self.next_nonce()])+values+bytes(levels),echo_offset=2)
+            self.exchange(0x13,bytes([self.next_nonce()])+values+bytes(levels)+bytes([int(idle and self.version == "1.1.2")]),echo_offset=2)
         else:
             self.exchange(0x01,values)
             self.exchange(0x05,bytes(levels))

@@ -1,6 +1,6 @@
 # Install and build Codex Pad
 
-This guide covers a new installation from a clean checkout. The tested setup used an Apple silicon Mac, firmware 1.1.1, WCHISP 0.3.0, SDCC 4.6.0, macOS's Python 3.9.6, and the Codex desktop app.
+This guide covers a new installation from a clean checkout. The tested setup used an Apple silicon Mac, firmware 1.1.2, WCHISP 0.3.0, SDCC 4.6.0, macOS's Python 3.9.6, and the Codex desktop app.
 
 ## 1. Requirements and checkout
 
@@ -51,10 +51,10 @@ The script validates the supplied stock replacement image, copies the pinned sou
 
 Generated image: `local-tooling/codex-pad-firmware/3keys_1knob.bin`
 
-With the tested SDCC 4.6.0 toolchain, the image has **12,871 bytes** and SHA-256:
+With the tested SDCC 4.6.0 toolchain, the image has **13,331 bytes** and SHA-256:
 
 ```text
-cc1ce0c0b9b10a083730d0b15f07c43f3ebeb678b38615e82e385cc51fd6315b
+1af1d9314dfb32ad9858511b501867a3482790b1619f1288e9333133f90e81de
 ```
 
 A clean rebuild from the upstream Git checkout reproduced this hash exactly. Verify the generated image with `shasum -a 256 -c codex-pad/firmware/SHA256SUMS`. A different compiler version may generate a different image; use the tested compiler when reproducing the verified firmware. If using an installed compiler outside PATH, pass `--sdcc-bin /path/to/bin`. The `--upstream` and `--output` options support alternative checkout and build directories.
@@ -90,7 +90,7 @@ With the compatible firmware already installed, enter ISP by holding physical ke
 Once the keyboard is in USB ISP mode, run the following using the verified image from step 2:
 
 ```sh
-python3 codex-pad/firmware/flash.py cc1ce0c0b9b10a083730d0b15f07c43f3ebeb678b38615e82e385cc51fd6315b
+python3 codex-pad/firmware/flash.py 1af1d9314dfb32ad9858511b501867a3482790b1619f1288e9333133f90e81de
 ```
 
 The helper checks the image hash and size, matches exactly one CH552 bootloader, saves its identity, reads the 128-byte DataFlash twice and compares the copies, verifies the same chip remains selected, then flashes with WCHISP's write and verification operation. It prints the location of the timestamped private backup under `firmware-installed/`. Keep that directory.
@@ -101,10 +101,10 @@ For an existing 1.0.1 installation, you can instead enter the bootloader from so
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r tools/requirements.txt
-python codex-pad/firmware/flash.py cc1ce0c0b9b10a083730d0b15f07c43f3ebeb678b38615e82e385cc51fd6315b --from-version 1.0.1
+python codex-pad/firmware/flash.py 1af1d9314dfb32ad9858511b501867a3482790b1619f1288e9333133f90e81de --from-version 1.0.1
 ```
 
-Use `--from-version 1.1.0` or `1.1.1` for those existing firmwares. Supply `--wchisp /path/to/wchisp` if needed. The `--expected-uid` option can bind the flash operation to a recorded chip identity.
+Use `--from-version 1.1.0`, `1.1.1` or `1.1.2` for other existing compatible firmwares. Quit Codex Pad before attempting software bootloader entry. Supply `--wchisp /path/to/wchisp` if needed. The `--expected-uid` option can bind the flash operation to a recorded chip identity.
 
 Leave the USB cable connected until WCHISP reports **Verify OK**. Reconnect the keyboard if necessary. It should enumerate as `CH552 RGB MacroPad`, VID/PID `1189:8890`.
 
@@ -118,7 +118,7 @@ python tools/macropad.py status
 python tools/macropad.py rgb FF0000 00FF00 0000FF
 ```
 
-The status should report firmware 1.1.1. All three RGB LEDs should show distinct colors. The standalone RGB tool writes only RAM by default; `--save` persists settings. Quit the utility before opening Codex Pad.
+The status should report firmware 1.1.2. All three RGB LEDs should show distinct colors. The standalone RGB tool writes only RAM by default; `--save` persists settings. Quit the utility before opening Codex Pad.
 
 ## 5. Build and install the app
 
@@ -129,7 +129,7 @@ codex-pad/update-app.sh
 
 The build uses Xcode's Swift compiler and `/usr/bin/python3`, installs the pinned HID dependency into the app's own bundle and generates the icon. The signed local application is built under `local-tooling/CodexPad.app` and copied to `/Applications/Codex Pad.app`. The update script checks for pending actionable questions before replacing a running installation.
 
-Open **Codex Pad** from Applications if it is not open already. The dashboard should report Keyboard connected. Confirm that the displayed orientation matches your physical pad and use the Language selector for English or Hebrew. The app uses ad-hoc local signing; the build from source is intended to be run on your own Mac.
+Open **Codex Pad** from Applications if it is not open already. The dashboard should report Keyboard connected. Confirm that the displayed orientation matches your physical pad and use the Language selector for English or Hebrew. When the dashboard displays Ready, press the dial to suppress the green animation until the next Codex state change. Press again to restore the idle animation immediately. The app uses ad-hoc local signing; the build from source is intended to be run on your own Mac.
 
 ## 6. Connect Codex
 
@@ -168,7 +168,7 @@ Restart Codex or start a new conversation if its MCP discovery is cached. Ask Co
 | Question opens in main Codex window | Confirm the MCP server is discovered. Verify and trust the hook if forwarding permissions. Some native questions can only be answered in Codex. |
 | Floating window on wrong display | Select **Question Display** in the app menu and choose Automatic or a fixed screen. |
 | Colors or choices reversed | Use **Keyboard orientation** to match the side of the physical dial. |
-| Keys inactive | Press the dial to toggle the key lock. Keys select answers only when a supported question is active. |
+| Keys inactive | Press the dial during a question to toggle the key lock. A clear amber banner indicates when the keys are locked. Keys select answers only when a supported question is active. |
 | Build hash differs | Check the pinned upstream commit and compiler version. Rebuild with SDCC 4.6.0 to reproduce the tested image. |
 
 If a firmware upgrade fails, re-enter ISP using the hardware method and flash a previously verified compatible image. The original Tastierino 1.0.1 image can be obtained from the pinned dependency checkout. Factory rollback requires a matching original application image in addition to the saved DataFlash.
@@ -179,6 +179,8 @@ Uninstall the Codex integration with `codex mcp remove codex-pad`, remove the Co
 
 ```sh
 python3 -m unittest discover -s codex-pad/tests -v
+cc -std=c99 -Wall -Wextra -Werror codex-pad/tests/test_encoder.c -o /tmp/codex-pad-encoder-test
+/tmp/codex-pad-encoder-test
 codex-pad/app/build.sh
 python3 codex-pad/firmware/build.py
 ```

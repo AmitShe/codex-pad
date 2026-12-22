@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Codex Pad 1.1.1 against the pinned Tastierino source."""
+"""Build Codex Pad 1.1.2 against the pinned Tastierino source."""
 import argparse
 import hashlib
 import os
@@ -27,7 +27,7 @@ expected = 'dcd97ab62747b00332ba945ddd55f731d41d5bdc70606378d1477392771a01e3'
 if hashlib.sha256((upstream / '3keys_1knob.bin').read_bytes()).hexdigest() != expected:
     raise RuntimeError('Unexpected upstream firmware snapshot')
 shutil.copytree(upstream, out, dirs_exist_ok=True)
-for name in ('control_state.c', 'control_state.h'):
+for name in ('control_state.c', 'control_state.h', 'encoder_decoder.h'):
     shutil.copy2(here / name, out / 'include' / name)
 
 def edit(name, changes):
@@ -42,6 +42,7 @@ def edit(name, changes):
 edit('include/protocol.h', [
     ('#define PROTOCOL_VERSION      7', '#define PROTOCOL_VERSION      8'),
     ('#define FW_VERSION_MINOR      0', '#define FW_VERSION_MINOR      1'),
+    ('#define FW_VERSION_PATCH      1', '#define FW_VERSION_PATCH      2'),
     ('#define CMD_GET_VERSION       0x11', '#define CMD_GET_PAD_STATE     0x12\n#define CMD_SET_PAD_FRAME     0x13\n#define CMD_GET_VERSION       0x11'),
 ])
 main = (out / '3keys_1knob.c').read_text()
@@ -50,6 +51,9 @@ end = main.index('    raw_handle();', start)
 loop = main[start:end]
 edit('3keys_1knob.c', [
     ('#include <config.h>', '#include <config.h>\n#include <control_state.h>'),
+    ('void USB_ISR(void) __interrupt(INT_NO_USB) { USB_interrupt(); }',
+     'void USB_ISR(void) __interrupt(INT_NO_USB) { USB_interrupt(); }\n'
+     'void Encoder_ISR(void) __interrupt(INT_NO_TMR2) { TF2 = 0; control_encoder_tick(); }'),
     ('  case CMD_GET_VERSION:', '''  case CMD_GET_PAD_STATE:
     if (!raw_require(command, count, 2))
       break;
@@ -68,6 +72,7 @@ edit('3keys_1knob.c', [
                         rawPacket[4 + i * 3]);
       light_set_brightness_led(i, rawPacket[11 + i]);
     }
+    control_set_idle_mode(count > 14 && (rawPacket[14] & 1));
     light_commit_pad_frame();
     raw_response(command, STATUS_OK);
     rawPacket[2] = step;
@@ -103,11 +108,13 @@ void light_commit_pad_frame(void) {
 static void neo_update(void) {'''),
     ('''  EA = 0;
   for (i = 0; i < LED_COUNT; i++)
-    NEO_writeRawColor(nr[i], ng[i], nb[i]);''', '''  // Scale master brightness after gamma correction to keep low settings visible.
+    NEO_writeRawColor(nr[i], ng[i], nb[i]);''', '''  // Snapshot brightness once for a consistent frame. Muting idle lighting
+  // leaves the selected master brightness and the key lock intact.
+  factor = control_idle_muted ? 0 : control_master;
   for (i = 0; i < LED_COUNT; i++) {
-    nr[i] = u8_mul_scale(nr[i], control_master);
-    ng[i] = u8_mul_scale(ng[i], control_master);
-    nb[i] = u8_mul_scale(nb[i], control_master);
+    nr[i] = u8_mul_scale(nr[i], factor);
+    ng[i] = u8_mul_scale(ng[i], factor);
+    nb[i] = u8_mul_scale(nb[i], factor);
   }
 
   EA = 0;

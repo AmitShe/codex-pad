@@ -78,6 +78,11 @@ h2 { font-size: 14px; font-weight: 620; }
 .question-kind { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #f3f1f7; }
 .question-icon { width: 24px; height: 24px; display: grid; place-items: center; color: #ffcb85; background: #493724; border-radius: 8px; font-size: 15px; font-weight: 700; }
 .pending-badge { color: var(--amber); font-size: 11px; background: #392e24; border-radius: 12px; padding: 4px 8px; }
+.pad-warning { display:flex; align-items:center; gap:10px; color:#ffdb9a; border:1px solid #a66b27; background:#3a2c1c; border-radius:10px; padding:11px 13px; margin:0 0 14px; }
+.pad-warning .lock-symbol { font-size:19px; flex-shrink:0; }
+.pad-warning strong { display:block; font-size:15px; font-weight:700; }
+.pad-warning p { color:#f0d6b0; font-size:12px; line-height:1.4; margin-top:3px; }
+.keys-locked .choice-indicator { opacity:.44; }
 .project-label { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 6px; }
 .question-view h1 { font-size: 20px; line-height: 1.35; font-weight: 650; overflow-wrap: anywhere; margin-bottom: 8px; }
 .prompt { white-space: pre-wrap; font-size: 17px; font-weight: 450; line-height: 1.45; color: #e8eaf0; max-height: 150px; overflow: auto; overflow-wrap: anywhere; margin-bottom: 14px; }

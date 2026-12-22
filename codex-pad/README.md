@@ -6,7 +6,7 @@ A macOS companion for the three-button CH552G macropad. It follows local Codex D
 
 | State | LEDs | Physical buttons |
 | --- | --- | --- |
-| Idle | Green sequence across the three LEDs | Inactive |
+| Idle | Green sequence across the three LEDs (dial press temporarily mutes) | Inactive |
 | Working | Independently randomized RGB colors and brightness | Inactive |
 | Question | One constant color per eligible answer | Select the corresponding answer |
 | Unread completion | Green simultaneous pulse | Inactive |
@@ -15,12 +15,12 @@ A macOS companion for the three-button CH552G macropad. It follows local Codex D
 
 An unanswered question has priority over the other modes. Work takes priority over an unread result while another session remains active. The unread indicator persists in the session list until Codex marks the result read and returns as the LED state once the work ends. Clicking **Open** switches to that conversation using its Codex deep link.
 
-The encoder adjusts a master brightness multiplier in firmware. Pressing it toggles the physical button lock. Presses are represented by release counters and measured hold times; the host binds them to the current request. A new request must remain visible long enough for its LED mapping to settle, and previously held keys must be released before its buttons are armed. Persistent choices require a 1.5-second hold or confirmation in the interface. The application generates animation frames in RAM without writing them to EEPROM.
+The encoder adjusts a master brightness multiplier in firmware. Pressing it during idle toggles temporary lighting mute, cleared at the next state change. During other modes pressing it toggles the physical button lock. Questions display a prominent amber lock banner when the physical keys are locked. Presses are represented by release counters and measured hold times; the host binds them to the current request. A new request must remain visible long enough for its LED mapping to settle, and previously held keys must be released before its buttons are armed. Persistent choices require a 1.5-second hold or confirmation in the interface. The application generates animation frames in RAM without writing them to EEPROM.
 
 ## Current versions and installation
 
 - Application: `/Applications/Codex Pad.app`.
-- Firmware: 1.1.1, HID protocol 8, derived from [Tastierino commit c144526](https://github.com/iamvaleriofantozzi/Tastierino/tree/c14452609c5fd81f97be864398992ab433961177).
+- Firmware: 1.1.2, HID protocol 8, derived from [Tastierino commit c144526](https://github.com/iamvaleriofantozzi/Tastierino/tree/c14452609c5fd81f97be864398992ab433961177).
 - Control server: loopback `127.0.0.1:8767`, using an ephemeral authentication token. The app opens its own window and floats it above other windows when a question requires attention.
 - `app/` contains the Python daemon, native Swift shell, browser UI and question bridge.
 - `firmware/` contains the original extension and a build script against the pinned upstream firmware.
@@ -47,6 +47,14 @@ The user tested from a different application's full-screen Space and confirmed t
 The dashboard provides **Keyboard orientation** and **Language** controls. The default orientation is dial on the left, matching the rotated physical keyboard. The controller transforms both RGB/brightness frames and physical button release indices to match the left-to-right positions displayed in the dashboard and question panel. For the right-hand dial orientation, the device's original order is used. The selected orientation and language are stored locally in the application's settings file and restored when reopened.
 
 The interface, question controls, generated approval labels and native menu support Hebrew (RTL) and English (LTR). Questions, answer labels and session names supplied by Codex retain their original wording. The application bundle includes a custom macOS icon showing the dial and three colored keys, generated at native resolutions by `app/MakeIcon.swift`. The dedicated firmware remains 1.1.1. The installed application was checked in both languages, and the user confirmed the three-color question mapping with the dial physically on the left.
+
+### App 0.3.1 and firmware 1.1.2 — dial controls
+
+Fast encoder rotation now uses a two-contact quadrature decoder sampled by Timer 2 at approximately 2 kHz, eliminating direction inference from a delayed single-contact debounce. A valid complete electrical cycle adjusts the master brightness, with invalid transitions discarded and bounce cancelled.
+
+Host frames indicate idle mode using bit 0 of byte 14. Pressing the dial in idle mode temporarily mutes lighting; a second press or a transition to another mode restores the display while preserving brightness and the button-lock state. In other modes the dial press toggles the key lock. The question window now shows an amber lock banner with explicit unlock guidance. The user verified the improved rapid rotation and lock indicator; the direct HID test verified idle mute, automatic restoration and lock preservation.
+
+Firmware 1.1.2 was backed up and flashed with WCHISP verification. Its 13,331-byte image has SHA-256 `1af1d9314dfb32ad9858511b501867a3482790b1619f1288e9333133f90e81de`.
 
 ## Codex integration
 

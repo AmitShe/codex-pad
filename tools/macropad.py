@@ -52,7 +52,7 @@ def open_macropad():
     return device
 
 
-def exchange(device, command, payload=b""):
+def exchange(device, command, payload=b"", timeout=2):
     data = bytes([command]) + bytes(payload)
     if len(data) > REPORT_SIZE:
         raise ValueError("HID payload exceeds the report size")
@@ -60,7 +60,7 @@ def exchange(device, command, payload=b""):
     if device.write(report) <= 0:
         raise RuntimeError("HID write failed")
 
-    deadline = time.monotonic() + 2
+    deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         response = bytes(device.get_feature_report(0, REPORT_SIZE + 1))
         if len(response) == REPORT_SIZE + 1 and response[0] == 0:
@@ -143,7 +143,7 @@ def main():
     device = open_macropad()
     try:
         version = get_version(device)
-        if version not in ("1.0.1", "1.1.0", "1.1.1"):
+        if version not in ("1.0.1", "1.1.0", "1.1.1", "1.1.2"):
             raise RuntimeError(f"Expected compatible Tastierino or Codex Pad firmware, found {version}")
 
         if args.command == "status":

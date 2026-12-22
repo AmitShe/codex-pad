@@ -209,10 +209,13 @@ function renderQuestion(state, languageChanged) {
       window.scrollTo(0, 0);
     }
   }
+  const padLocked = state.pad.connected && state.pad.locked;
+  by('padLocked').hidden = !padLocked;
+  by('choices').classList.toggle('keys-locked', !!padLocked);
   if (!question) {
     by('questionHint').textContent = tr('openOriginal');
-  } else if (state.pad.locked) {
-    by('questionHint').textContent = tr('lockedHint');
+  } else if (padLocked) {
+    by('questionHint').textContent = tr('selectHere');
   } else if (!state.pad.connected || question.choices.length > 3) {
     by('questionHint').textContent = tr('selectHere');
   } else {
@@ -224,7 +227,8 @@ function renderQuestion(state, languageChanged) {
 function renderDashboard(state) {
   const active = state.threads.filter(thread => thread.state === 'working').length;
   const unread = state.threads.filter(thread => thread.state === 'done' || thread.state === 'error').length;
-  by('mode').textContent = tr(state.mode);
+  const idleMuted = state.mode === 'idle' && state.pad.idle_muted;
+  by('mode').textContent = tr(idleMuted ? 'idleMuted' : state.mode);
   by('summary').textContent = tr('summary', {active, unread});
   by('connection').classList.toggle('online', state.pad.connected);
   by('connection').lastElementChild.textContent = state.pad.connected ? tr('usbConnected') : tr('usbDisconnected');
@@ -233,7 +237,8 @@ function renderDashboard(state) {
   by('brightnessMeter').style.width = `${brightness ?? 0}%`;
   by('lock').textContent = state.pad.locked === undefined ? tr('lockUnknown') : state.pad.locked ? tr('locked') : tr('unlocked');
   by('lock').classList.toggle('locked', !!state.pad.locked);
-  state.colors.forEach((color, index) => {
+  state.colors.forEach((frameColor, index) => {
+    const color = idleMuted ? [0, 0, 0] : frameColor;
     const key = by(`key${index}`);
     key.style.background = rgb(color);
     key.style.boxShadow = `0 0 16px rgba(${color.join(',')}, .24)`;
